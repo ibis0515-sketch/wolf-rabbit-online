@@ -1,6 +1,4 @@
-create table if not exists public.wr_accounts (
- username text primary key, salt text not null, password text not null,
- recovery text not null, session text unique, data jsonb, revision integer not null default 0
-);
-alter table public.wr_accounts enable row level security;
-revoke all on public.wr_accounts from anon, authenticated;
+create table if not exists public.wr_rooms (code text primary key, payload jsonb not null, version bigint not null default 0);
+alter table public.wr_rooms enable row level security;
+revoke all on public.wr_rooms from anon, authenticated;
+grant select, insert, update on public.wr_rooms to service_role;
